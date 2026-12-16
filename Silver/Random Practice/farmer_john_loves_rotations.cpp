@@ -8,6 +8,9 @@
 // actually works. Okay i confirmed that it did in fact work but i feel like my
 // implementation was wayyy too slow
 
+// my solution involved separating paths from forward only, backward only, then forw
+// then bwd or bwd then fwd by reusing solutions from fwd only and bwd only. 
+
 #include <bits/stdc++.h>
 using namespace std;
 
