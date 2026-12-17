@@ -12,10 +12,24 @@
 
 // it was pretty easy to figure out that it's optimal to sort intervals by r from l->g
 // them plant trees at the ends of intervals as needed. 
-// i wanna try implementing this (start 7:48)
+
+// to optimize this, you need to use an ordered statistic tree
 
 #include <bits/stdc++.h>
 using namespace std;
+
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+using namespace __gnu_pbds;
+
+template <typename T>
+using ordered_set = tree<
+    T,
+    null_type,
+    less<T>,
+    rb_tree_tag,
+    tree_order_statistics_node_update
+>;
 
 int main() {
     int T; cin >> T;
@@ -30,19 +44,20 @@ int main() {
             cin >> k[i][1] >> k[i][0] >> k[i][2];
         } sort(k.begin(), k.end());
 
-        set<int> planted{};
+        ordered_set<int> planted{};
         for (int i=0; i < K; i++) {
             int r=k[i][0], l=k[i][1], t=k[i][2];
-            auto it =  planted.lower_bound(l);
-            int curr = distance(it, planted.end());
+
+            int curr = planted.size() - planted.order_of_key(l);
+
             int idx = upper_bound(x.begin(), x.end(), r) - x.begin();
             idx--;
             set<int> add{};
             for (int j=0; j < (t-curr); j++) {
-                auto it = lower_bound(planted.begin(), planted.end(), x[idx]);
+                auto it = planted.lower_bound(x[idx]);
                 while (it!=planted.end() && *it==x[idx]) {
                     idx--;
-                    it = lower_bound(planted.begin(), planted.end(), x[idx]);
+                    it = planted.lower_bound(x[idx]);
                 }
                 planted.insert(x[idx--]);
             }
