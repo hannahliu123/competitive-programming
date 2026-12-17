@@ -12,7 +12,7 @@
 
 // it was pretty easy to figure out that it's optimal to sort intervals by r from l->g
 // them plant trees at the ends of intervals as needed. 
-// i wanna try implementing this
+// i wanna try implementing this (start 7:48)
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -30,6 +30,24 @@ int main() {
             cin >> k[i][1] >> k[i][0] >> k[i][2];
         } sort(k.begin(), k.end());
 
-        ;
+        set<int> planted{};
+        for (int i=0; i < K; i++) {
+            int r=k[i][0], l=k[i][1], t=k[i][2];
+            auto it =  planted.lower_bound(l);
+            int curr = distance(it, planted.end());
+            int idx = upper_bound(x.begin(), x.end(), r) - x.begin();
+            idx--;
+            set<int> add{};
+            for (int j=0; j < (t-curr); j++) {
+                auto it = lower_bound(planted.begin(), planted.end(), x[idx]);
+                while (it!=planted.end() && *it==x[idx]) {
+                    idx--;
+                    it = lower_bound(planted.begin(), planted.end(), x[idx]);
+                }
+                planted.insert(x[idx--]);
+            }
+        }
+
+        cout << x.size()-planted.size() << '\n';
     }
 }
